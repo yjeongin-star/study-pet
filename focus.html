@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Pet | Focus</title>
+  <meta name="description" content="A pixel-art exam planner: clear daily study quests and raise your pet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="focus">
+
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><canvas id="logoPet" width="32" height="32"></canvas>STUDY PET</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quests.html">Quests</a></li>
+        <li><a href="focus.html" class="active">Focus</a></li>
+        <li><a href="pet.html">Pet</a></li>
+      </ul>
+      <div class="hud" aria-label="Pet level">
+        <span id="hudLevel">LV 1</span>
+        <div class="bar"><div class="bar-fill" id="hudBar"></div></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="container" style="max-width:720px">
+        <h1 style="margin-bottom:28px">Focus Mode</h1>
+        <div class="panel">
+          <span class="panel-title">TIMER</span>
+          <div class="pet-stage">
+            <div class="bubble" id="focusBubble">Pick a time and press START. I'll study with you!</div>
+            <canvas class="pet-canvas" id="focusPet" width="160" height="160"></canvas>
+            <div class="ground"></div>
+          </div>
+          <div class="timer" id="timerDisplay">25:00</div>
+          <div class="bar sky"><div class="bar-fill" id="timerBar"></div></div>
+          <p class="hint" style="text-align:center; margin-top:10px" id="timerReward"></p>
+          <div class="preset-row" id="presetRow" style="margin-top:18px">
+            <button class="preset" data-min="15">15 MIN</button>
+            <button class="preset active" data-min="25">25 MIN</button>
+            <button class="preset" data-min="50">50 MIN</button>
+            <button class="preset" data-min="demo">DEMO 10s</button>
+          </div>
+          <div class="timer-actions">
+            <button class="btn green" id="startBtn">START</button>
+            <button class="btn blue hidden" id="pauseBtn">PAUSE</button>
+            <button class="btn red hidden" id="quitBtn">GIVE UP</button>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:22px; text-align:center">XP is only given when the timer reaches 00:00. Giving up earns nothing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Study Pet · made by Jeongin Yoon for Introduction to AI Programming (2026 Fall). Your data is saved only in this browser.</div>
+  </footer>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
