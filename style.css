@@ -202,7 +202,7 @@ section { padding: 32px 0; }
 
 .xp-table { width: 100%; border-collapse: collapse; }
 .xp-table td { padding: 8px 4px; border-bottom: 2px dashed var(--slate); }
-.xp-table td:last-child { text-align: right; color: var(--lime); font-family: var(--pixel); font-size: 11px; }
+.xp-table td:last-child { text-align: right; color: var(--lime); font-family: var(--pixel); font-size: 11px; white-space: nowrap; }
 
 /* ---------- Quests ---------- */
 .quest-layout { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
