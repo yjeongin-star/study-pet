@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Pet | My Pet</title>
+  <meta name="description" content="A pixel-art exam planner: clear daily study quests and raise your pet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="pet">
+
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><canvas id="logoPet" width="32" height="32"></canvas>STUDY PET</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quests.html">Quests</a></li>
+        <li><a href="focus.html">Focus</a></li>
+        <li><a href="pet.html" class="active">Pet</a></li>
+      </ul>
+      <div class="hud" aria-label="Pet level">
+        <span id="hudLevel">LV 1</span>
+        <div class="bar"><div class="bar-fill" id="hudBar"></div></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h1 style="margin-bottom:28px">My Pet</h1>
+        <div class="grid-2">
+          <div class="panel">
+            <span class="panel-title" id="petStageTitle">EGG</span>
+            <div class="pet-stage">
+              <div class="bubble" id="petBubble"></div>
+              <canvas class="pet-canvas" id="bigPet" width="256" height="256"></canvas>
+              <div class="ground"></div>
+            </div>
+            <form id="renameForm" style="display:flex; gap:10px; margin-top:22px; align-items:flex-start">
+              <div style="flex:1">
+                <label for="petName" class="hidden">Pet name</label>
+                <input type="text" id="petName" maxlength="12" placeholder="Pet name">
+              </div>
+              <button class="btn small" type="submit">RENAME</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:28px">
+              <span class="panel-title">STATUS</span>
+              <p id="petLevel" class="pixel" style="font-size:12px; margin-bottom:10px">LV 1</p>
+              <div class="bar gold"><div class="bar-fill" id="petEvoBar"></div></div>
+              <p class="hint" style="margin-top:8px" id="petEvoText"></p>
+              <div class="stats" style="margin-top:8px">
+                <div class="stat">Total XP<b id="statXp">0</b></div>
+                <div class="stat">Study streak<b id="statStreak">0</b></div>
+                <div class="stat">Chapters done<b id="statChapters">0</b></div>
+                <div class="stat">Focus minutes<b id="statFocus">0</b></div>
+              </div>
+            </div>
+            <div class="panel">
+              <span class="panel-title">EVOLUTION PATH</span>
+              <div class="evo-path" id="evoPath"></div>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top:34px">
+          <button class="btn red small" id="resetBtn">RESET GAME</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Study Pet · made by Jeongin Yoon for Introduction to AI Programming (2026 Fall). Your data is saved only in this browser.</div>
+  </footer>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
