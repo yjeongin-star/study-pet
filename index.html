@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Pet | Home</title>
+  <meta name="description" content="A pixel-art exam planner: clear daily study quests and raise your pet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><canvas id="logoPet" width="32" height="32"></canvas>STUDY PET</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="quests.html">Quests</a></li>
+        <li><a href="focus.html">Focus</a></li>
+        <li><a href="pet.html">Pet</a></li>
+      </ul>
+      <div class="hud" aria-label="Pet level">
+        <span id="hudLevel">LV 1</span>
+        <div class="bar"><div class="bar-fill" id="hudBar"></div></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="pixel blink-text" style="font-size:11px">&gt; PRESS START</p>
+          <h1>Study for your exams.<br>Raise a pixel pet.</h1>
+          <p class="lead">Add your exams and chapters. Study Pet splits them into daily quests. Every quest you clear and every focus session you finish feeds your pet, until it evolves from an egg into a legend.</p>
+          <div class="hero-actions">
+            <a href="quests.html" class="btn green">Start quests</a>
+            <a href="focus.html" class="btn blue">Focus timer</a>
+          </div>
+        </div>
+        <div class="panel">
+          <span class="panel-title" id="homePetName">BIT</span>
+          <div class="pet-stage">
+            <div class="bubble" id="homeBubble">Hi! I'm still an egg.</div>
+            <canvas class="pet-canvas" id="homePet" width="192" height="192"></canvas>
+            <div class="ground"></div>
+          </div>
+          <p style="text-align:center; margin-top:14px" id="homeStatus"></p>
+          <div class="bar gold" style="margin-top:8px"><div class="bar-fill" id="homeEvoBar"></div></div>
+          <p class="hint" style="text-align:center; margin-top:8px" id="homeEvoText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section>
+      <div class="container">
+        <h2>How to play</h2>
+        <div class="grid-3">
+          <div class="panel">
+            <div class="step-num">01</div>
+            <h3>Add exams</h3>
+            <p>Type the subject, exam date and chapters. The planner spreads the chapters over the days you have left.</p>
+          </div>
+          <div class="panel">
+            <div class="step-num">02</div>
+            <h3>Clear quests</h3>
+            <p>Each day shows today's quests. Check them off, or run the focus timer, to earn XP. Missed a day? The plan rebalances itself.</p>
+          </div>
+          <div class="panel">
+            <div class="step-num">03</div>
+            <h3>Evolve your pet</h3>
+            <p>XP makes your pet grow: Egg, Baby, Teen, Adult, Legend. Skip studying for 2 days and it gets sad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== XP rules ===== -->
+    <section>
+      <div class="container grid-2">
+        <div class="panel">
+          <span class="panel-title">XP RULES</span>
+          <table class="xp-table">
+            <tr><td>Finish a chapter quest</td><td>+20 XP</td></tr>
+            <tr><td>Clear all of today's quests</td><td>+15 XP</td></tr>
+            <tr><td>Each minute of a finished focus session</td><td>+1 XP</td></tr>
+            <tr><td>Un-check a quest</td><td style="color:var(--orange)">-20 XP</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <span class="panel-title">EVOLUTION</span>
+          <table class="xp-table">
+            <tr><td>Egg</td><td>0 XP</td></tr>
+            <tr><td>Baby</td><td>50 XP</td></tr>
+            <tr><td>Teen</td><td>150 XP</td></tr>
+            <tr><td>Adult</td><td>350 XP</td></tr>
+            <tr><td>Legend</td><td>700 XP</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Study Pet · made by Jeongin Yoon for Introduction to AI Programming (2026 Fall). Your data is saved only in this browser.</div>
+  </footer>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
