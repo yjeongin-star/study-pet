@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Pet | Quests</title>
+  <meta name="description" content="A pixel-art exam planner: clear daily study quests and raise your pet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="quests">
+
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><canvas id="logoPet" width="32" height="32"></canvas>STUDY PET</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quests.html" class="active">Quests</a></li>
+        <li><a href="focus.html">Focus</a></li>
+        <li><a href="pet.html">Pet</a></li>
+      </ul>
+      <div class="hud" aria-label="Pet level">
+        <span id="hudLevel">LV 1</span>
+        <div class="bar"><div class="bar-fill" id="hudBar"></div></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h1 style="margin-bottom:28px">Quest Board</h1>
+        <div class="quest-layout">
+
+          <!-- ===== Add exam form ===== -->
+          <form class="panel" id="examForm" novalidate>
+            <span class="panel-title">NEW EXAM</span>
+            <label for="examSubject">Subject</label>
+            <input type="text" id="examSubject" maxlength="40" placeholder="e.g. Organic Chemistry">
+            <label for="examDate">Exam date</label>
+            <input type="date" id="examDate">
+            <label for="examChapters">Chapters (one per line)</label>
+            <textarea id="examChapters" placeholder="Alkenes&#10;Alkynes&#10;Stereochemistry"></textarea>
+            <p class="hint">Up to 30 chapters.</p>
+            <button type="submit" class="btn green" style="width:100%">Add exam</button>
+            <p class="form-error" id="examError" role="alert"></p>
+            <button type="button" class="btn blue small" id="sampleBtn" style="width:100%">Load sample exams</button>
+          </form>
+
+          <div>
+            <!-- ===== Today's quests ===== -->
+            <div class="panel" style="margin-bottom:32px">
+              <span class="panel-title" id="todayTitle">TODAY</span>
+              <div class="bar" style="margin-bottom:6px"><div class="bar-fill" id="todayBar"></div></div>
+              <p class="hint" style="margin:4px 0 14px" id="todayText"></p>
+              <div id="todayList"></div>
+            </div>
+
+            <!-- ===== All exams ===== -->
+            <h2>Exams</h2>
+            <div id="examList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Study Pet · made by Jeongin Yoon for Introduction to AI Programming (2026 Fall). Your data is saved only in this browser.</div>
+  </footer>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
